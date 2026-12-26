@@ -21,33 +21,55 @@ DSH 的会话格式升级可能改变事件编号。已有分析记录与当前�
 
 ## 安装
 
-需要 Node.js 22.19.0 或更高版本。本版本面向 DSH Web 0.2.1-rc.2 / 0.2.2-rc.5，不适用于 DSH 0.1。历史会话的事件坐标变化时，插件会拒绝沿用旧分析引用；安装插件不会自动迁移历史。
+从 [1.7.0 发布页](https://github.com/Liu-Bot24/dsh-trace-insight/releases/tag/standard-v1.7.0) 下载 `dsh-plugin-trace-insight-1.7.0.tgz` 和 `SHA256SUMS.txt`，核对 SHA-256 后把安装包放在固定目录。请在该目录下执行对应命令，也可填写安装包完整路径。安装后保留该文件。不要使用源码 ZIP 或仓库根目录的旧版安装脚本。
 
-命令行管理 DSH 插件需要 `pnpm`；未安装时先运行 `npm install -g pnpm`。
+### DSH Web
 
-将无补丁侧栏 1.6.6 安装包保存在固定目录，然后执行：
+支持 `0.2.1-rc.2`、`0.2.2-rc.5`、`0.3.0-rc.4` 和 `0.3.0-rc.5`。通过 DSH Tunnel 连接时，在**运行 DSH Web 的主机**上执行命令，使用与 Web 服务相同的用户和 `DSH_HOME`。
+
+npm 版命令行需要能找到 `pnpm`。Node.js 版本以对应 DSH 的要求为准，上述两个 0.3 版本均要求 `^24.22.3 || >=26.13.1`。
 
 ```shell
-dsh plugin --profile web add ./dsh-plugin-trace-insight-1.6.6.tgz
+dsh plugin --profile web add ./dsh-plugin-trace-insight-1.7.0.tgz
 ```
 
-也可以使用本地 `.tgz` 包的完整路径安装。此时应将包放在固定目录，例如 `<DSH_HOME>/trace-insight/packages`，安装后保留该文件；`DSH_HOME` 默认为用户目录下的 `.dsh`。
+安装后重新启动 DSH Web。通过 npx 使用时，可将命令开头的 `dsh` 替换为 `npx --yes --package=@deepseek-ai/dsh@0.3.0-rc.4 dsh`，版本号换成实际运行的版本。
 
-如果通过 `npx` 使用 DSH，将命令开头的 `dsh` 替换为 `npx --yes --package=@deepseek-ai/dsh dsh`；卸载命令同样适用。
+### 官方 Desktop
 
-重新启动 DSH Web，打开会话，点击 **解读**。宽窗口下侧栏与对话并排显示，窄窗口下以可关闭的浮层显示；关闭后恢复对话宽度。拖动边缘或聚焦边缘后按左右方向键调宽。
+支持 Windows 版 DeepSeek Harness Desktop `0.3.0-rc.5`。官方桌面端使用 Web 界面，但有独立的 `desktop` 配置。装到 `web` 的插件不会自动在 Desktop 启用。其他第三方桌面封装尚未验证。
 
-首次使用可直接查看规则分析；需要模型解读时，在 **设置 → 模型与自动策略** 中选择模型并保存。
+先启动一次 Desktop 完成初始化，再完全退出。使用 [Desktop 自带的命令行](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/README.md#bundled-command-runtime)安装。npm 版命令行无法管理 Desktop 的插件。
+
+```shell
+dsh plugin --profile desktop add ./dsh-plugin-trace-insight-1.7.0.tgz
+```
+
+若 `dsh` 指向 npm 版，在安装包所在目录用 PowerShell 执行以下命令。自定义安装目录请相应调整路径。
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ./dsh-plugin-trace-insight-1.7.0.tgz
+```
+
+安装完成后重新打开 Desktop。兼容性验证覆盖了 Desktop 自带的后台宿主和它提供的侧栏页面，使用独立配置，未实测 Electron 原生窗口。
+
+### 检查安装结果
+
+打开会话，点击标题栏的 **解读**。宽窗口下可拖动侧栏边缘，或聚焦边缘后用左右方向键调宽。窄窗口下可按 Esc 收起抽屉。规则分析无需模型，使用模型分析时在 **设置 → 模型与自动策略** 中选择模型并保存。
+
+- **看不到解读按钮**。先核对宿主版本和安装时选择的配置。未支持的版本可能跳过插件，请勿强制绕过版本检查。
+- **提示 `cannot get property "webServer" without inject`**。先在对应配置中重新安装完整标准包。DSH 0.2 的 `connection` 需要安装包声明的 `webStartup` 和 `webServer`。检查自定义配置是否覆盖了 `connection.inject`。仍有问题时，请提供 DSH 发行版和版本号、插件版本、安装命令及脱敏后的报错行，不要附带凭据或会话内容。
 
 ## 更新与卸载
 
-对新版本的安装包执行同一条 `dsh plugin --profile web add` 命令。已有分析历史和设置会保留。
+更新时对新包执行相应的安装命令。卸载时用同一个命令行，只执行与当前配置对应的一条。操作 Desktop 插件前需完全退出应用。
 
 ```shell
 dsh plugin --profile web remove dsh-plugin-trace-insight
+dsh plugin --profile desktop remove dsh-plugin-trace-insight
 ```
 
-卸载后按市场提示刷新或重新启动 DSH。分析历史和设置仍保存在 `<DSH_HOME>/trace-insight`，默认是用户目录中的 `.dsh/trace-insight`。
+重新启动对应应用。分析历史和设置仍保存在 `<DSH_HOME>/trace-insight`，默认位于用户目录中的 `.dsh/trace-insight`。
 
 ## 从旧版切换
 
@@ -57,7 +79,7 @@ dsh plugin --profile web remove dsh-plugin-trace-insight
 
 ## 隐私与使用范围
 
-分析界面在运行 DSH 的同一台机器上通过 `localhost` 或 `127.0.0.1` 使用。外部模型会收到经过裁剪和凭证脱敏的轨迹证据；导出原始轨迹或完整分析包前需要确认。共享导出内容前请检查其中的会话信息。
+请使用宿主所有者的会话，通过 Desktop 或 `localhost`、`127.0.0.1` 本地 Web 连接查看分析。外部模型会收到经过裁剪和凭证脱敏的轨迹证据；导出原始轨迹或完整分析包前需要确认。共享导出内容前请检查其中的会话信息。
 
 ## 许可证
 

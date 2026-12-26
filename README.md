@@ -6,7 +6,7 @@
 
 [English](README.en.md)
 
-当前版本请使用 [标准无补丁侧栏 1.6.6](packages/standard/README.md)。根目录的安装、卸载脚本属于旧补丁版；下文保留旧版的使用和恢复说明。
+当前请使用[标准侧栏 1.7.0](packages/standard/README.md)，支持 DSH Web 和[官方 Desktop](packages/standard/README.md#官方-desktop)。请从 [Release](https://github.com/Liu-Bot24/dsh-trace-insight/releases/tag/standard-v1.7.0) 下载插件包，按实际使用的配置安装。通过 DSH Tunnel 连接时选 Web。仓库根目录的安装脚本和下文仅适用于旧补丁版。
 
 ![DSH Trace Insight 复盘时间线](docs/assets/trace-insight-review.png)
 

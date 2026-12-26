@@ -33,15 +33,27 @@ export function apply(ctx, config = {}) {
     store,
     logger: ctx.logger ?? console,
   })
-  service.runInBackground(null, 'startup-recovery', service.start())
-  const disposeRpc = ctx.connection.rpc.handle(
-    '/trace-insight',
-    createTraceInsightRpcHandler({ sessionQuery: ctx.sessionQuery, service }),
-    { authority: 'loopback' },
-  )
+  const handler = createTraceInsightRpcHandler({ sessionQuery: ctx.sessionQuery, service })
+  let disposeRpc
+  try {
+    disposeRpc = ctx.connection.rpc.handle('/trace-insight', async (endpoint, payload, signal, peer) => {
+      // Legacy DSH uses the authority option. Newer hosts pass an authenticated Peer instead.
+      if (peer !== undefined && peer?.principal?.kind !== 'owner') {
+        return { ok: false, error: { code: 'forbidden', message: 'Trace Insight requires the host owner.', details: {} } }
+      }
+      return handler(endpoint, payload, signal)
+    }, { authority: 'loopback' })
+  } catch (error) {
+    if (error?.message !== 'cannot get property "webServer" without inject') throw error
+    throw new Error(
+      'Trace Insight: connection is missing webServer. Reinstall the standard .tgz in the active profile and check cordis.patch.yml for overrides of connection.inject.',
+      { cause: error },
+    )
+  }
   ctx.on('session/event', (session, event) => service.observeLiveEvent(session, event))
   ctx.effect(() => async () => {
     service.dispose()
     await disposeRpc()
   }, 'trace-insight: host service')
+  service.runInBackground(null, 'startup-recovery', service.start())
 }

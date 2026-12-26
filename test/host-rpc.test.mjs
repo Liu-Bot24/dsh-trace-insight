@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { apply, inject } from '../index.js'
+import { TraceInsightService } from '../src/analysis-service.mjs'
 import { createTraceInsightRpcHandler } from '../src/host-rpc.mjs'
 
 function fixtureQuery(overrides = {}) {
@@ -46,7 +47,7 @@ function fixtureService(overrides = {}) {
   }
 }
 
-test('Host plugin registers event-driven analysis and a loopback-only RPC channel', () => {
+test('Host plugin registers event-driven analysis and restricts the RPC channel to its owner', async () => {
   let registration
   let eventListener
   let cleanup
@@ -73,7 +74,28 @@ test('Host plugin registers event-driven analysis and a loopback-only RPC channe
   assert.equal(typeof registration.handler, 'function')
   assert.equal(typeof eventListener, 'function')
   assert.equal(typeof cleanup, 'function')
+  const call = peer => registration.handler('capabilities/read', {}, new AbortController().signal, peer)
+  assert.equal((await call({ principal: { kind: 'owner' } })).ok, true)
+  for (const peer of [{ principal: { kind: 'guest' } }, {}, null]) {
+    assert.equal((await call(peer)).error.code, 'forbidden')
+  }
+  await cleanup()
 })
+test('failed connection registration cannot start analysis recovery and explains missing provider injection', t => {
+  const start = t.mock.method(TraceInsightService.prototype, 'start', async () => {})
+  const failure = new Error('cannot get property "webServer" without inject')
+  const ctx = {
+    sessionQuery: fixtureQuery(), llm: {},
+    connection: { rpc: { handle() { throw failure } } },
+  }
+  assert.throws(() => apply(ctx), error => error.cause === failure && /connection.*cordis\.patch\.yml/u.test(error.message))
+  assert.equal(start.mock.callCount(), 0)
+  const unrelated = new Error('duplicate channel')
+  ctx.connection.rpc.handle = () => { throw unrelated }
+  assert.throws(() => apply(ctx), error => error === unrelated)
+  assert.equal(start.mock.callCount(), 0)
+})
+
 test('session/read returns the detached raw log and companion observations', async () => {
   const handler = createTraceInsightRpcHandler({ sessionQuery: fixtureQuery(), service: fixtureService() })
   const result = await handler('session/read', { sessionId: 'session-1' }, new AbortController().signal)

@@ -21,33 +21,55 @@ DSH session format upgrades can change event coordinates. If saved analyses and 
 
 ## Install
 
-Requires Node.js 22.19.0 or newer. This version targets DSH Web 0.2.1-rc.2 / 0.2.2-rc.5, not DSH 0.1. When historical event coordinates change, the plugin refuses to reuse old analysis references. Installing the plugin does not migrate history automatically.
+Download `dsh-plugin-trace-insight-1.7.0.tgz` and `SHA256SUMS.txt` from [Release 1.7.0](https://github.com/Liu-Bot24/dsh-trace-insight/releases/tag/standard-v1.7.0). Check the SHA-256 digest and keep the archive in a permanent folder. Run the appropriate command below from that folder or pass the full path. Use the release archive, not the source ZIP or the legacy root installer.
 
-DSH's command-line plugin manager also requires `pnpm`. If it is not installed, run `npm install -g pnpm` first.
+### DSH Web
 
-Save the patch-free sidebar 1.6.6 package in a permanent directory, then run:
+Supported versions are `0.2.1-rc.2`, `0.2.2-rc.5`, `0.3.0-rc.4` and `0.3.0-rc.5`. For DSH Tunnel, run the command **on the machine hosting DSH Web**, with the same user and `DSH_HOME` as the Web service.
+
+The npm CLI needs `pnpm` on PATH. Use the Node.js version required by your DSH release. Both listed 0.3 builds require `^24.22.3 || >=26.13.1`.
 
 ```shell
-dsh plugin --profile web add ./dsh-plugin-trace-insight-1.6.6.tgz
+dsh plugin --profile web add ./dsh-plugin-trace-insight-1.7.0.tgz
 ```
 
-You can also install a local `.tgz` using its absolute path. Keep that file in a permanent directory, such as `<DSH_HOME>/trace-insight/packages`, because DSH retains the reference. `DSH_HOME` defaults to `.dsh` in your user directory.
+Restart DSH Web. If you use npx, replace `dsh` with `npx --yes --package=@deepseek-ai/dsh@0.3.0-rc.4 dsh`, matching the version to your running host.
 
-If you run DSH through `npx`, replace the leading `dsh` with `npx --yes --package=@deepseek-ai/dsh dsh`. This also applies to the uninstall command.
+### Official Desktop
 
-Restart DSH Web, open a session, and click **解读**. Wide windows show the sidebar beside the conversation; narrow windows use a closable drawer. Closing it restores the conversation width. Drag the edge or focus it and use the left/right arrow keys to resize.
+Supported on DeepSeek Harness Desktop `0.3.0-rc.5` for Windows. Desktop uses the Web renderer and a separate `desktop` profile. Installing in `web` does not enable it in Desktop. Other desktop wrappers have not been verified.
 
-Rule-based review works immediately. To use model analysis, select a model under **Settings → Model and automation** and save it.
+Open Desktop once to initialize its profile, then fully quit it. Use the [command bundled with Desktop](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/README.md#bundled-command-runtime). The npm CLI cannot manage the Desktop profile.
+
+```shell
+dsh plugin --profile desktop add ./dsh-plugin-trace-insight-1.7.0.tgz
+```
+
+If `dsh` resolves to the npm CLI, use PowerShell in the archive folder. Adjust the installation path if needed.
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ./dsh-plugin-trace-insight-1.7.0.tgz
+```
+
+Reopen Desktop. An independent Electron window was not part of the compatibility check. The bundled Desktop Host and the sidebar it serves were verified with an isolated profile.
+
+### Check the installation
+
+Open a session and click **解读** in the header. Drag the sidebar edge or focus it and use the arrow keys to resize. On narrow windows, press Escape to close the drawer. Rule analysis works without a model. For model analysis select a model under **设置 → 模型与自动策略** and save it.
+
+- **Missing button** — Check the host version and the selected profile. Unsupported versions may skip the plugin. Avoid forcing a version override.
+- **`cannot get property "webServer" without inject`** — Reinstall the complete standard archive in that profile. On DSH 0.2 the package declares both `webStartup` and `webServer` for `connection`. Check whether a profile patch overrides `connection.inject`. If it persists, report the DSH distribution, version, plugin version, install command and redacted error lines. Omit credentials and session data.
 
 ## Update and uninstall
 
-Run the same `dsh plugin --profile web add` command with the new archive. Analysis history and settings are retained.
+Repeat the corresponding add command with the new archive. To uninstall, run only the matching command with the same CLI. Fully quit Desktop before managing its plugins.
 
 ```shell
 dsh plugin --profile web remove dsh-plugin-trace-insight
+dsh plugin --profile desktop remove dsh-plugin-trace-insight
 ```
 
-Refresh or restart DSH as prompted. Saved analysis history and settings remain in `<DSH_HOME>/trace-insight`, which defaults to `.dsh/trace-insight` in your user directory.
+Restart the relevant app. Analysis history and settings remain under `<DSH_HOME>/trace-insight`. The default home is `~/.dsh`.
 
 ## Switching from an earlier edition
 
@@ -57,7 +79,7 @@ If the file-patched sidebar edition is installed, stop DSH and use that edition'
 
 ## Privacy and access
 
-Use the analysis interface through `localhost` or `127.0.0.1` on the machine running DSH. External models receive cropped trajectory evidence with credential redaction. Raw and full-bundle exports require confirmation; review session information before sharing exports.
+Use the host owner's session in Desktop or a local Web connection through `localhost` or `127.0.0.1`. External models receive cropped trajectory evidence with credential redaction. Raw and full-bundle exports require confirmation; review session information before sharing exports.
 
 ## License
 
