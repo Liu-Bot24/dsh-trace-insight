@@ -6,7 +6,7 @@ A read-only execution retrospective plugin for DeepSeek Harness (DSH). It turns 
 
 [简体中文](README.md)
 
-Use the [standard sidebar 1.7.0](packages/standard/README.en.md) for DSH Web or [official Desktop](packages/standard/README.en.md#official-desktop). Download the [release archive](https://github.com/Liu-Bot24/dsh-trace-insight/releases/tag/standard-v1.7.0) and install it in the profile you use. DSH Tunnel connects to Web. The repository root and the instructions below are for the legacy file-patched edition only.
+Use the [standard sidebar 1.7.1](packages/standard/README.en.md) for DSH Web or [official Desktop](packages/standard/README.en.md#official-desktop). Download the [release archive](https://github.com/Liu-Bot24/dsh-trace-insight/releases/tag/standard-v1.7.1) and install it in the profile you use. DSH Tunnel connects to Web. The repository root and the instructions below are for the legacy file-patched edition only.
 
 ![DSH Trace Insight review timeline](docs/assets/trace-insight-review.png)
 

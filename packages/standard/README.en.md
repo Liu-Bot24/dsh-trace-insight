@@ -21,34 +21,34 @@ DSH session format upgrades can change event coordinates. If saved analyses and 
 
 ## Install
 
-Download `dsh-plugin-trace-insight-1.7.0.tgz` and `SHA256SUMS.txt` from [Release 1.7.0](https://github.com/Liu-Bot24/dsh-trace-insight/releases/tag/standard-v1.7.0). Check the SHA-256 digest and keep the archive in a permanent folder. Run the appropriate command below from that folder or pass the full path. Use the release archive, not the source ZIP or the legacy root installer.
+Download `dsh-plugin-trace-insight-1.7.1.tgz` and `SHA256SUMS.txt` from [Release 1.7.1](https://github.com/Liu-Bot24/dsh-trace-insight/releases/tag/standard-v1.7.1). Check the SHA-256 digest and keep the archive in a permanent folder. Run the appropriate command below from that folder or pass the full path. Use the release archive, not the source ZIP or the legacy root installer.
 
 ### DSH Web
 
-Supported versions are `0.2.1-rc.2`, `0.2.2-rc.5`, `0.3.0-rc.4` and `0.3.0-rc.5`. For DSH Tunnel, run the command **on the machine hosting DSH Web**, with the same user and `DSH_HOME` as the Web service.
+Supported versions are `0.2.1-rc.2`, `0.2.2-rc.5`, `0.3.0-rc.4`, `0.3.0-rc.5` and `0.4.0-rc.1`. For DSH Tunnel, run the command **on the machine hosting DSH Web**, with the same user and `DSH_HOME` as the Web service.
 
-The npm CLI needs `pnpm` on PATH. Use the Node.js version required by your DSH release. Both listed 0.3 builds require `^24.22.3 || >=26.13.1`.
+The npm CLI needs `pnpm` on PATH. Use the Node.js version required by your DSH release. The listed 0.3 and 0.4 builds require `^24.22.3 || >=26.13.1`.
 
 ```shell
-dsh plugin --profile web add ./dsh-plugin-trace-insight-1.7.0.tgz
+dsh plugin --profile web add ./dsh-plugin-trace-insight-1.7.1.tgz
 ```
 
-Restart DSH Web. If you use npx, replace `dsh` with `npx --yes --package=@deepseek-ai/dsh@0.3.0-rc.4 dsh`, matching the version to your running host.
+Restart DSH Web. If you use npx, replace `dsh` with `npx --yes --package=@deepseek-ai/dsh@0.4.0-rc.1 dsh`, matching the version to your running host.
 
 ### Official Desktop
 
-Supported on DeepSeek Harness Desktop `0.3.0-rc.5` for Windows. Desktop uses the Web renderer and a separate `desktop` profile. Installing in `web` does not enable it in Desktop. Other desktop wrappers have not been verified.
+Supported on DeepSeek Harness Desktop `0.3.0-rc.5` and `0.4.0-rc.1` for Windows. Desktop uses the Web renderer and a separate `desktop` profile. Installing in `web` does not enable it in Desktop. Other desktop wrappers have not been verified.
 
 Open Desktop once to initialize its profile, then fully quit it. Use the [command bundled with Desktop](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/README.md#bundled-command-runtime). The npm CLI cannot manage the Desktop profile.
 
 ```shell
-dsh plugin --profile desktop add ./dsh-plugin-trace-insight-1.7.0.tgz
+dsh plugin --profile desktop add ./dsh-plugin-trace-insight-1.7.1.tgz
 ```
 
 If `dsh` resolves to the npm CLI, use PowerShell in the archive folder. Adjust the installation path if needed.
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ./dsh-plugin-trace-insight-1.7.0.tgz
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ./dsh-plugin-trace-insight-1.7.1.tgz
 ```
 
 Reopen Desktop. An independent Electron window was not part of the compatibility check. The bundled Desktop Host and the sidebar it serves were verified with an isolated profile.

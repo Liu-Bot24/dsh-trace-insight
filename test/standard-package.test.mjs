@@ -35,12 +35,12 @@ function loadClient() {
 
 test('standard metadata is a prebuilt standard DSH plugin with no shell lifecycle or external workspace dependency', () => {
   assert.equal(manifest.name, 'dsh-plugin-trace-insight')
-  assert.equal(manifest.version, '1.7.0')
+  assert.equal(manifest.version, '1.7.1')
   assert.equal(manifest.repository.directory, 'packages/standard')
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(manifest.engines.dsh, manifest.dshCompatibility.version)
   const supportedVersions = manifest.engines.dsh.split(' || ')
-  assert.deepEqual(supportedVersions, ['0.2.1-rc.2', '0.2.2-rc.5', '0.3.0-rc.4', '0.3.0-rc.5'])
+  assert.deepEqual(supportedVersions, ['0.2.1-rc.2', '0.2.2-rc.5', '0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-rc.1'])
   assert.equal(manifest.dsh.client.platform, 'web')
   assert.equal(manifest.dshCompatibility.surface, 'web')
   assert.equal(manifest.dsh.manifestVersion, 1)

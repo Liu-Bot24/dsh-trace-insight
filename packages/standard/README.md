@@ -21,34 +21,34 @@ DSH 的会话格式升级可能改变事件编号。已有分析记录与当前�
 
 ## 安装
 
-从 [1.7.0 发布页](https://github.com/Liu-Bot24/dsh-trace-insight/releases/tag/standard-v1.7.0) 下载 `dsh-plugin-trace-insight-1.7.0.tgz` 和 `SHA256SUMS.txt`，核对 SHA-256 后把安装包放在固定目录。请在该目录下执行对应命令，也可填写安装包完整路径。安装后保留该文件。不要使用源码 ZIP 或仓库根目录的旧版安装脚本。
+从 [1.7.1 发布页](https://github.com/Liu-Bot24/dsh-trace-insight/releases/tag/standard-v1.7.1) 下载 `dsh-plugin-trace-insight-1.7.1.tgz` 和 `SHA256SUMS.txt`，核对 SHA-256 后把安装包放在固定目录。请在该目录下执行对应命令，也可填写安装包完整路径。安装后保留该文件。不要使用源码 ZIP 或仓库根目录的旧版安装脚本。
 
 ### DSH Web
 
-支持 `0.2.1-rc.2`、`0.2.2-rc.5`、`0.3.0-rc.4` 和 `0.3.0-rc.5`。通过 DSH Tunnel 连接时，在**运行 DSH Web 的主机**上执行命令，使用与 Web 服务相同的用户和 `DSH_HOME`。
+支持 `0.2.1-rc.2`、`0.2.2-rc.5`、`0.3.0-rc.4`、`0.3.0-rc.5` 和 `0.4.0-rc.1`。通过 DSH Tunnel 连接时，在**运行 DSH Web 的主机**上执行命令，使用与 Web 服务相同的用户和 `DSH_HOME`。
 
-npm 版命令行需要能找到 `pnpm`。Node.js 版本以对应 DSH 的要求为准，上述两个 0.3 版本均要求 `^24.22.3 || >=26.13.1`。
+npm 版命令行需要能找到 `pnpm`。Node.js 版本以对应 DSH 的要求为准，上述 0.3 和 0.4 版本均要求 `^24.22.3 || >=26.13.1`。
 
 ```shell
-dsh plugin --profile web add ./dsh-plugin-trace-insight-1.7.0.tgz
+dsh plugin --profile web add ./dsh-plugin-trace-insight-1.7.1.tgz
 ```
 
-安装后重新启动 DSH Web。通过 npx 使用时，可将命令开头的 `dsh` 替换为 `npx --yes --package=@deepseek-ai/dsh@0.3.0-rc.4 dsh`，版本号换成实际运行的版本。
+安装后重新启动 DSH Web。通过 npx 使用时，可将命令开头的 `dsh` 替换为 `npx --yes --package=@deepseek-ai/dsh@0.4.0-rc.1 dsh`，版本号换成实际运行的版本。
 
 ### 官方 Desktop
 
-支持 Windows 版 DeepSeek Harness Desktop `0.3.0-rc.5`。官方桌面端使用 Web 界面，但有独立的 `desktop` 配置。装到 `web` 的插件不会自动在 Desktop 启用。其他第三方桌面封装尚未验证。
+支持 Windows 版 DeepSeek Harness Desktop `0.3.0-rc.5` 和 `0.4.0-rc.1`。官方桌面端使用 Web 界面，但有独立的 `desktop` 配置。装到 `web` 的插件不会自动在 Desktop 启用。其他第三方桌面封装尚未验证。
 
 先启动一次 Desktop 完成初始化，再完全退出。使用 [Desktop 自带的命令行](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/desktop/README.md#bundled-command-runtime)安装。npm 版命令行无法管理 Desktop 的插件。
 
 ```shell
-dsh plugin --profile desktop add ./dsh-plugin-trace-insight-1.7.0.tgz
+dsh plugin --profile desktop add ./dsh-plugin-trace-insight-1.7.1.tgz
 ```
 
 若 `dsh` 指向 npm 版，在安装包所在目录用 PowerShell 执行以下命令。自定义安装目录请相应调整路径。
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ./dsh-plugin-trace-insight-1.7.0.tgz
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add ./dsh-plugin-trace-insight-1.7.1.tgz
 ```
 
 安装完成后重新打开 Desktop。兼容性验证覆盖了 Desktop 自带的后台宿主和它提供的侧栏页面，使用独立配置，未实测 Electron 原生窗口。
